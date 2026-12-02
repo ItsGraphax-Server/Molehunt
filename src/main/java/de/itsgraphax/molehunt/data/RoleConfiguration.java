@@ -3,24 +3,27 @@ package de.itsgraphax.molehunt.data;
 
 import de.itsgraphax.molehunt.data.goals.Goal;
 import de.itsgraphax.molehunt.data.goals.Impossible;
+import de.itsgraphax.molehunt.game.GameUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.GameMode;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
+import org.bukkit.scoreboard.Team;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import static de.itsgraphax.molehunt.Molehunt.mhp;
 
 public class RoleConfiguration {
-
     public String id = "none";
     public Component name = Component.text("Name");
     public Component description = Component.text("Description");
@@ -31,6 +34,7 @@ public class RoleConfiguration {
     public GameMode gameMode = GameMode.SURVIVAL;
 
     public boolean hardcore = false;
+    public boolean anonymous = false;
 
     public boolean invertBlacklist = false;
     public final List<String> chatBlacklist = new ArrayList<>();
@@ -81,6 +85,7 @@ public class RoleConfiguration {
                 .appendNewline()
                 .append(attribute("Hardcore", hardcore))
                 .append(attribute("Locator Bar", locatorBarEnabled))
+                .append(attribute("Anonymous", anonymous))
                 .appendNewline()
                 .append(Component.text(
                         invertBlacklist ? "Sends chat to:" : "Doesn't send chat to:",
@@ -112,7 +117,37 @@ public class RoleConfiguration {
         player.setGameMode(gameMode);
         player.setWaypointColor(Color.fromRGB(color.value()));
         updateWaypointReceive(player);
+        updateAnonymous(player);
     }
+
+
+    private void updateAnonymous(Player player) {
+        var scoreboard = Bukkit.getScoreboardManager().getMainScoreboard();
+        var team = scoreboard.getTeam("anonymous");
+        if (team == null) {
+            team = scoreboard.registerNewTeam("anonymous");
+            team.setOption(Team.Option.NAME_TAG_VISIBILITY, Team.OptionStatus.NEVER);
+        }
+
+        if (anonymous) {
+            for (var pI : Bukkit.getOnlinePlayers()) pI.unlistPlayer(player);
+
+            team.addEntry(player.getName());
+            setSkin(player, UUID.fromString("368b4c29-6b6a-4aa4-b836-1e05d6c8bd25"));
+        } else {
+            for (var pI : Bukkit.getOnlinePlayers()) pI.listPlayer(player);
+
+            team.removeEntry(player.getName());
+            setSkin(player, player.getUniqueId());
+        }
+    }
+
+    private void setSkin(Player player, UUID targetUuid) {
+        var profile = player.getPlayerProfile();
+        profile.setProperty(GameUtils.getTextureProperty(targetUuid));
+        player.setPlayerProfile(profile);
+    }
+
 
 
     private static final AttributeModifier WAYPOINT_RECEIVE_BLOCK =

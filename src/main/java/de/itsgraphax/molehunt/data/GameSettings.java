@@ -13,7 +13,6 @@ import java.util.*;
 import static de.itsgraphax.molehunt.Molehunt.mhp;
 
 public final class GameSettings {
-    public boolean updatedSinceLastRun = false;
     private final Map<String, RoleConfiguration> roles = new HashMap<>();
     private final Distribution distribution = new Distribution();
 
@@ -21,6 +20,9 @@ public final class GameSettings {
     public int worldBorder;
     public boolean advancements;
     public boolean deathMessages;
+    public boolean bedBombs;
+    public boolean announceRoles;
+    public boolean quickGame;
     public Difficulty difficulty;
 
 
@@ -30,13 +32,14 @@ public final class GameSettings {
 
 
     public void clear() {
-        updatedSinceLastRun = false;
         roles.clear();
 
         spawnRadius = 250;
         worldBorder = 3000;
         advancements = true;
         deathMessages = true;
+        bedBombs = true;
+        announceRoles = true;
         difficulty = Difficulty.NORMAL;
 
         var spectator = new RoleConfiguration();
@@ -44,6 +47,7 @@ public final class GameSettings {
         spectator.name = Component.text("Spectator");
         spectator.description = Component.text("Enjoy the chaos!");
         spectator.gameMode = GameMode.SPECTATOR;
+        spectator.anonymous = true;
         spectator.invertBlacklist = true;
         spectator.chatBlacklist.add("spectator");
         addRole(spectator);
@@ -104,19 +108,15 @@ public final class GameSettings {
     public Component show() {
         var result = Component.text();
 
-        if (!updatedSinceLastRun) {
-            result.append(text(
-                    "The settings haven't been updated since the last game!\n\n",
-                    NamedTextColor.RED
-            ));
-        }
-
 
         result.append(text("General Settings:\n", NamedTextColor.GRAY).decorate(TextDecoration.BOLD));
         result.append(setting("Spawn Radius", String.valueOf(spawnRadius)));
         result.append(setting("World Border", String.valueOf(worldBorder)));
         result.append(setting("Advancements", advancements));
         result.append(setting("Death Messages", deathMessages));
+        result.append(setting("Bed Bombing", bedBombs));
+        result.append(setting("Announce Roles", announceRoles));
+        result.append(setting("Quick Game", quickGame));
         result.append(setting("Difficulty", difficulty.toString()));
 
 

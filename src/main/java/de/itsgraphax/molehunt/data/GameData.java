@@ -1,6 +1,6 @@
 package de.itsgraphax.molehunt.data;
 
-import de.itsgraphax.molehunt.Utils;
+import de.itsgraphax.molehunt.game.GameManager;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
@@ -87,15 +87,7 @@ public final class GameData {
     public void checkGameEnd() {
         for (var role : mhp.settings.allRoles()) {
             if (role.goal.reachedGoal()) {
-                mhp.wm.deleteAllWorlds();
-                Utils.playGlobalSound(Key.key("entity.wither.death"), 1, 1);
-                Utils.onlineAudience().showTitle(Title.title(
-                        role.getName().append(Component.text("s")),
-                        Component.text("win the game!"),
-                        Title.Times.times(Duration.ofSeconds(1), Duration.ofSeconds(2), Duration.ofSeconds(1))
-                ));
-
-                mhp.data = null;
+                GameManager.endGame(role);
                 return;
             }
         }

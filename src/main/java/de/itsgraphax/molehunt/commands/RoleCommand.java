@@ -17,7 +17,7 @@ public class RoleCommand {
 
         var role = mhp.settings.getRole(player);
         player.sendMessage(Component.empty()
-                .append(Component.text("Your role is:"))
+                .append(Component.text("Your role is: "))
                 .append(role.getName().decorate(TextDecoration.BOLD))
                 .append(Component.text(".")));
 

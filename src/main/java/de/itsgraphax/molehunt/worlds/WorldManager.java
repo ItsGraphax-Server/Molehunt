@@ -1,5 +1,6 @@
 package de.itsgraphax.molehunt.worlds;
 
+import de.itsgraphax.molehunt.game.GameUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.World;
@@ -56,9 +57,8 @@ public class WorldManager {
 
             Bukkit.getScheduler().runTaskLater(mhp, () -> {
                 pI.teleport(spawn);
-                pI.setHealth(20);
                 pI.setGameMode(GameMode.ADVENTURE);
-                pI.getInventory().clear();
+                GameUtils.resetPlayer(pI);
             }, 5);
         });
 

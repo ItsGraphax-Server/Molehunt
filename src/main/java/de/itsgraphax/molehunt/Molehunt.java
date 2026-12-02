@@ -40,7 +40,7 @@ public final class Molehunt extends JavaPlugin {
         );
 
         OnEnable.registerEvents(this,
-                new JoinRoleListener(),
+                new JoinListener(),
                 new DeathListener(),
                 new ChatListener(),
                 new WorldListener(),
@@ -51,8 +51,6 @@ public final class Molehunt extends JavaPlugin {
         rw.setDifficulty(Difficulty.PEACEFUL);
         rw.setGameRule(GameRules.ADVANCE_TIME, false);
         rw.setGameRule(GameRules.ADVANCE_WEATHER, false);
-
-        Bukkit.getServerTickManager().setFrozen(true);
 
         Bukkit.getScheduler().runTaskTimer(mhp, () -> {
             if (data != null) data.checkGameEnd();

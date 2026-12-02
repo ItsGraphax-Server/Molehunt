@@ -22,18 +22,9 @@ public class SettingsCommand {
         s.sendMessage(mhp.settings.show());
     }
 
-    @Executes("validate")
-    void validated(CommandSender s) {
-        mhp.settings.updatedSinceLastRun = true;
-
-        s.sendMessage(Component.text("Marked your settings as updated", NamedTextColor.GREEN));
-    }
-
     @Executes("preset")
     void preset(CommandSender s, Presets preset) {
         preset.use();
-
-        mhp.settings.updatedSinceLastRun = true;
 
         s.sendMessage(Component.text("Loaded up the preset", NamedTextColor.GREEN));
     }
@@ -77,8 +68,13 @@ public class SettingsCommand {
         }
     }
 
-    @Subcommand("values")
+    @Subcommand("general")
     static class ValuesSub {
+        @Executes("quickGame")
+        void quickGame(CommandSender s, boolean enabled) {
+            mhp.settings.quickGame = enabled;
 
+            s.sendMessage(Component.text(String.format((enabled ? "Enabled" : "Disabled") + " quick game"), NamedTextColor.GREEN));
+        }
     }
 }

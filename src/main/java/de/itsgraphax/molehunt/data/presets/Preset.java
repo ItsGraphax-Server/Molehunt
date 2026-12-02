@@ -1,7 +1,6 @@
 package de.itsgraphax.molehunt.data.presets;
 
 import de.itsgraphax.molehunt.data.RoleConfiguration;
-import de.itsgraphax.molehunt.data.goals.Any;
 import de.itsgraphax.molehunt.data.goals.Hunt;
 import de.itsgraphax.molehunt.data.goals.KillEnderDragon;
 import net.kyori.adventure.text.Component;
@@ -13,9 +12,7 @@ public interface Preset {
     static RoleConfiguration defaultRunner(String hunter) {
         var runner = new RoleConfiguration();
         runner.id = "runner";
-        runner.goal = new Any();
-        runner.goal.addSubGoal(new KillEnderDragon());
-        runner.goal.addSubGoal(new Hunt(hunter));
+        runner.goal = new KillEnderDragon();
         runner.name = Component.text("Runner");
         runner.description = Component.text("Defeat the Ender Dragon!");
         runner.color = NamedTextColor.GREEN;
